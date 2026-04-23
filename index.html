@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4-Week Fat Loss Plan</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a1a;min-height:100vh;padding-bottom:2rem}
+  h1{font-size:22px;font-weight:600;padding:1.25rem 1rem .25rem;letter-spacing:-.02em}
+  .subtitle{font-size:13px;color:#666;padding:0 1rem 1rem}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 1rem 1rem}
+  .metric{background:#fff;border-radius:10px;padding:.6rem .75rem}
+  .metric-label{font-size:11px;color:#888;margin-bottom:2px}
+  .metric-val{font-size:17px;font-weight:600;color:#1a1a1a}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;padding:0 1rem .75rem}
+  .leg-item{display:flex;align-items:center;gap:5px;font-size:12px;color:#555}
+  .leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+  .week-tabs{display:flex;gap:6px;padding:0 1rem .75rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .week-tabs::-webkit-scrollbar{display:none}
+  .tab{padding:7px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:13px;color:#666;white-space:nowrap;font-family:inherit}
+  .tab.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a;font-weight:500}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:0 1rem .75rem}
+  .cell{border-radius:10px;padding:8px 5px;cursor:pointer;min-height:74px;border:2px solid transparent;transition:all .12s;-webkit-tap-highlight-color:transparent}
+  .cell.sel{border-color:#1a1a1a!important;box-shadow:0 0 0 1px #1a1a1a}
+  .rc{cursor:default;background:#f0ede8}
+  .day-name{font-size:9px;color:#999;margin-bottom:4px;letter-spacing:.05em;text-align:center}
+  .day-title{font-size:11px;font-weight:600;line-height:1.25;text-align:center}
+  .day-cal{font-size:10px;margin-top:3px;text-align:center}
+  .push{background:#faece7}.push .day-title,.push .day-cal{color:#71400e}
+  .quad{background:#eeedfe}.quad .day-title,.quad .day-cal{color:#3d358a}
+  .pull{background:#e1f5ee}.pull .day-title,.pull .day-cal{color:#0a5940}
+  .post{background:#faeeda}.post .day-title,.post .day-cal{color:#6b3d08}
+  .out{background:#eaf3de}.out .day-title,.out .day-cal{color:#2e5610}
+  .detail-card{margin:0 1rem;background:#fff;border-radius:14px;padding:1rem 1.1rem;border:1px solid #e8e5e0}
+  .detail-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.85rem;flex-wrap:wrap;gap:6px}
+  .detail-title{font-size:18px;font-weight:600;letter-spacing:-.02em}
+  .detail-cal{font-size:13px;color:#888}
+  .section-label{font-size:10px;font-weight:600;letter-spacing:.09em;color:#aaa;text-transform:uppercase;margin-bottom:6px}
+  .warmup-text{font-size:13px;color:#555;margin-bottom:.9rem;line-height:1.6}
+  .ex-row{border-bottom:1px solid #f0ede8}
+  .ex-row:last-child{border-bottom:none}
+  .ex-top{display:flex;justify-content:space-between;align-items:center;padding:8px 0;cursor:pointer;gap:8px}
+  .ex-left{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+  .ss-badge{font-size:9px;color:#bbb;background:#f5f3ef;border-radius:4px;padding:1px 4px;white-space:nowrap;flex-shrink:0}
+  .ex-name{font-size:13px;color:#1a1a1a;flex:1;min-width:0}
+  .ex-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .ex-spec{font-size:11px;color:#999;text-align:right;white-space:nowrap}
+  .chevron{font-size:10px;color:#ccc;transition:transform .15s;flex-shrink:0}
+  .chevron.open{transform:rotate(180deg)}
+  .ex-desc{font-size:12px;color:#666;line-height:1.65;padding:0 0 8px 0;display:none}
+  .ex-desc.open{display:block}
+  .hint{font-size:11px;color:#bbb;font-style:italic;margin-bottom:.6rem}
+  .finisher{background:#f7f5f0;border-radius:10px;padding:.75rem .9rem;margin-top:.75rem}
+  .fin-title{font-size:11px;font-weight:600;color:#888;margin-bottom:4px}
+  .fin-body{font-size:13px;color:#1a1a1a;line-height:1.65}
+  .prog-section{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #f0ede8}
+  .prog-label{font-size:10px;font-weight:600;letter-spacing:.09em;color:#aaa;text-transform:uppercase;margin-bottom:4px}
+  .prog-text{font-size:13px;color:#444;line-height:1.65}
+  .empty-hint{text-align:center;padding:2rem 1rem;color:#bbb;font-size:14px}
+
+  @media(prefers-color-scheme:dark){
+    body{background:#111;color:#f0f0f0}
+    h1{color:#f0f0f0}
+    .subtitle{color:#888}
+    .metric{background:#1e1e1e}
+    .metric-label{color:#888}
+    .metric-val{color:#f0f0f0}
+    .leg-item{color:#aaa}
+    .tab{background:#1e1e1e;border-color:#333;color:#999}
+    .tab.on{background:#f0f0f0;color:#111;border-color:#f0f0f0}
+    .rc{background:#1a1a1a}
+    .day-name{color:#666}
+    .push{background:#3a150a}.push .day-title,.push .day-cal{color:#f0b8a0}
+    .quad{background:#1c1848}.quad .day-title,.quad .day-cal{color:#b8b0f0}
+    .pull{background:#032820}.pull .day-title,.pull .day-cal{color:#80d4b0}
+    .post{background:#301a04}.post .day-title,.post .day-cal{color:#f0b868}
+    .out{background:#142804}.out .day-title,.out .day-cal{color:#a0cc70}
+    .cell.sel{border-color:#f0f0f0!important;box-shadow:0 0 0 1px #f0f0f0}
+    .detail-card{background:#1e1e1e;border-color:#2a2a2a}
+    .detail-title{color:#f0f0f0}
+    .detail-cal{color:#888}
+    .section-label{color:#666}
+    .warmup-text{color:#aaa}
+    .ex-row{border-bottom-color:#2a2a2a}
+    .ss-badge{background:#2a2a2a;color:#666}
+    .ex-name{color:#f0f0f0}
+    .ex-spec{color:#666}
+    .chevron{color:#555}
+    .ex-desc{color:#aaa}
+    .hint{color:#555}
+    .finisher{background:#2a2a2a}
+    .fin-title{color:#888}
+    .fin-body{color:#f0f0f0}
+    .prog-section{border-top-color:#2a2a2a}
+    .prog-label{color:#666}
+    .prog-text{color:#ccc}
+    .empty-hint{color:#555}
+  }
+</style>
+</head>
+<body>
+
+<h1>4-Week Fat Loss Plan</h1>
+<p class="subtitle">Intermediate · Full gym · 800–1,000 cal/session</p>
+
+<div class="metrics">
+  <div class="metric"><div class="metric-label">Duration</div><div class="metric-val">4 wks</div></div>
+  <div class="metric"><div class="metric-label">Days/week</div><div class="metric-val">5</div></div>
+  <div class="metric"><div class="metric-label">Cal/session</div><div class="metric-val">800+</div></div>
+  <div class="metric"><div class="metric-label">Cal/week</div><div class="metric-val">~4,400</div></div>
+</div>
+
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot" style="background:#faece7;border:1px solid #d4917a"></div>Upper push</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#eeedfe;border:1px solid #9490d8"></div>Lower quads</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#e1f5ee;border:1px solid #5dc8a0"></div>Upper pull</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#faeeda;border:1px solid #e0a850"></div>Lower posterior</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#eaf3de;border:1px solid #8cc060"></div>Outdoor</div>
+</div>
+
+<div class="week-tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+<div id="detail"><p class="empty-hint">Tap a workout day to see the full session</p></div>
+
+<script>
+const DESC={
+  'Incline barbell bench press':'Bench set to 30–45°. Lie back, grip bar just outside shoulder-width. Lower it to your upper chest, then press straight up. Targets upper chest and front delts more than flat bench.',
+  'Standing DB shoulder press':'Hold a dumbbell in each hand at shoulder height, palms facing forward. Press both overhead until arms are nearly straight, then lower with control. Keep your core braced — avoid arching your lower back.',
+  'Cable chest fly':'Set both cables to chest height. Stand centered, arms slightly bent, one handle in each hand. Bring your hands together in front of your chest like you\'re hugging a tree, then slowly open back out.',
+  'Tricep rope pushdown':'Attach a rope to a high cable pulley. Grip both rope ends with palms facing each other, elbows pinned at your sides. Push the rope straight down until arms are fully extended, splitting the ends apart slightly at the bottom.',
+  'Lateral raises':'Hold dumbbells at your sides, palms facing in. Raise both arms straight out to the sides until they\'re parallel to the floor. Pause briefly, then lower slowly. Lead with your elbows, not your wrists.',
+  'Upright row':'Hold a barbell (or dumbbells) in front of your thighs. Pull the weight straight up toward your chin, flaring your elbows out wide as you go. Stop when hands reach chest height. Works traps and side delts.',
+  'Back squat':'Bar rests across your upper traps. Stand feet shoulder-width, toes slightly out. Brace your core and squat down until your thighs are parallel to the floor. Drive back up through your whole foot.',
+  'Leg press (wide stance)':'Sit in the machine with feet placed high and wide on the platform. Lower the sled toward your chest until knees hit 90°, then push back up through your heels. Wide stance shifts more work to your glutes.',
+  'Walking lunges':'Hold dumbbells at your sides. Step forward with one foot, lower your back knee toward the floor, then bring the rear foot forward to stand. Keep your torso upright — don\'t let your front knee cave inward.',
+  'Jump squat':'Bodyweight squat, then explode upward as high as you can at the top. Land softly on both feet with bent knees and go straight into the next rep. Fast and powerful — keep rest to a minimum.',
+  'Leg extension':'Sit in the machine, back of knees against the seat edge, shins behind the pad. Extend your legs out straight against the resistance, hold at the top for a beat, then lower slowly.',
+  'Goblet squat':'Hold one dumbbell vertically at your chest with both hands cupping the top. Squat deep, elbows tracking inside your knees, keeping your torso as upright as possible. Great for quad depth and mobility.',
+  'Bent-over barbell row':'Hinge forward at the hips until your torso is roughly 45° to the floor, knees soft. Pull the barbell up to your lower ribcage, driving your elbows back and squeezing your shoulder blades together at the top.',
+  'Lat pulldown':'Sit at the cable machine, thighs locked under the pad. Grip the bar wider than shoulder-width. Pull it down to your upper chest, leaning back slightly as you go. Let the bar travel back up slowly — don\'t let it yank your arms.',
+  'Seated cable row':'Sit with feet on the footrest, knees slightly bent. Pull the handle into your lower abdomen, driving both elbows straight back and squeezing your back. Extend arms fully back out between each rep.',
+  'DB hammer curl':'Stand holding dumbbells at your sides with palms facing each other (neutral grip — like holding hammers). Curl both up to shoulder height without rotating your wrists or swinging. Targets the bicep and brachialis.',
+  'Face pulls':'Set a cable to upper-chest height with a rope attachment. Grip both ends, step back. Pull the rope toward your forehead, splitting your hands apart so your thumbs end up pointing behind your ears. Critical for shoulder health and rear delts.',
+  'Rear delt fly':'Hinge forward at the hips or sit on the edge of a bench leaning forward. Hold dumbbells below you. Raise both arms out to the sides with a slight bend in your elbows, squeezing your rear delts at the top.',
+  'Romanian deadlift':'Hold a barbell at hip height. Push your hips back (not down) and lower the bar along your legs, feeling a deep stretch in your hamstrings. Drive your hips forward to return to standing. Keep the bar close to your body throughout.',
+  'Barbell hip thrust':'Sit with your upper back against a bench, bar resting across your hips (use a foam pad). Plant your feet flat on the floor. Drive your hips upward until your body is a straight line from knees to shoulders. Squeeze your glutes hard at the top.',
+  'Leg curl':'Lie face-down on the machine, heels under the pad. Curl your heels toward your glutes against the resistance. Pause briefly at the top, then lower with control. Don\'t let your hips lift off the pad.',
+  'Stiff-leg deadlift':'Similar to the RDL but with legs kept nearly straight throughout. Lower the barbell to about mid-shin, maximizing the hamstring stretch, then return to standing. Requires more flexibility than the RDL — go slow.',
+  'Single-leg RDL':'Stand on one foot holding a dumbbell in the opposite hand. Hinge forward while extending your free leg behind you for balance. Lower the weight toward the floor, then drive your hips forward to stand. Excellent for hamstrings and balance.',
+  'Standing calf raise':'Stand with the balls of your feet on a raised surface (step or plate) and hold dumbbells at your sides. Rise up on your toes as high as possible, hold for 1–2 seconds, then lower your heels below the platform for a full stretch.'
+};
+
+const WD={
+  A:{name:'Upper push',type:'push',cal:'850–950 cal',
+    warmup:'8 min incline treadmill walk + band pull-aparts',
+    ex:[
+      {n:'Incline barbell bench press',s:'4×8 · 90s rest'},
+      {n:'Standing DB shoulder press',s:'4×10 · 75s rest'},
+      {n:'Cable chest fly',s:'3×12 · 60s rest',ss:'SS1'},
+      {n:'Tricep rope pushdown',s:'3×12 · 60s rest',ss:'SS1'},
+      {n:'Lateral raises',s:'3×15 · 45s rest',ss:'SS2'},
+      {n:'Upright row',s:'3×15 · 45s rest',ss:'SS2'},
+    ],
+    fh:'20 min HIIT finisher',
+    fb:'5 rounds — 12 burpees → 15 box jumps → 30s battle rope slams → 10 explosive push-ups | 60s rest between rounds'},
+  B:{name:'Lower — quads',type:'quad',cal:'870–970 cal',
+    warmup:'8 min stationary bike + leg swings + hip flexor stretch',
+    ex:[
+      {n:'Back squat',s:'4×8 · 90s rest'},
+      {n:'Leg press (wide stance)',s:'4×12 · 75s rest'},
+      {n:'Walking lunges',s:'3×12/side · 60s rest',ss:'SS1'},
+      {n:'Jump squat',s:'3×12 · 60s rest',ss:'SS1'},
+      {n:'Leg extension',s:'3×12 · 45s rest',ss:'SS2'},
+      {n:'Goblet squat',s:'3×12 · 45s rest',ss:'SS2'},
+    ],
+    fh:'20 min metabolic circuit',
+    fb:'4 rounds — 10 barbell thrusters → 15 KB swings → 20 mountain climbers/side → 12 squat jumps | 75s rest'},
+  C:{name:'Upper pull',type:'pull',cal:'820–920 cal',
+    warmup:'8 min rowing machine + resistance band shoulder activation',
+    ex:[
+      {n:'Bent-over barbell row',s:'4×8 · 90s rest'},
+      {n:'Lat pulldown',s:'4×10 · 75s rest'},
+      {n:'Seated cable row',s:'3×12 · 60s rest',ss:'SS1'},
+      {n:'DB hammer curl',s:'3×12 · 60s rest',ss:'SS1'},
+      {n:'Face pulls',s:'3×15 · 45s rest',ss:'SS2'},
+      {n:'Rear delt fly',s:'3×15 · 45s rest',ss:'SS2'},
+    ],
+    fh:'18 min row intervals + pull circuit',
+    fb:'8×40s max effort rowing / 20s rest, then 3 rounds: 8 pull-ups + 12 TRX inverted rows + 10 DB shrugs'},
+  D:{name:'Lower — posterior',type:'post',cal:'840–950 cal',
+    warmup:'8 min incline walk + hip circles + banded clamshells',
+    ex:[
+      {n:'Romanian deadlift',s:'4×8 · 90s rest'},
+      {n:'Barbell hip thrust',s:'4×12 · 75s rest'},
+      {n:'Leg curl',s:'3×12 · 60s rest',ss:'SS1'},
+      {n:'Stiff-leg deadlift',s:'3×12 · 60s rest',ss:'SS1'},
+      {n:'Single-leg RDL',s:'3×12/side · 45s rest',ss:'SS2'},
+      {n:'Standing calf raise',s:'3×20 · 45s rest',ss:'SS2'},
+    ],
+    fh:'20 min stairmaster + glute circuit',
+    fb:'12 min stairmaster (level 8–10), then 3 rounds: 12 KB swings + 15 glute bridges + 10 box step-ups'},
+};
+
+const OUT=[
+  {name:'Patapsco Valley trail run',cal:'~820–920 cal',detail:'5–6 mile trail run at Patapsco Valley State Park. Park at the Hilton Area trailhead — varied elevation and packed dirt trails. Target sub-60 min continuous effort.'},
+  {name:'BWI Trail cycling',cal:'~750–870 cal',detail:'18–22 mile paved loop on the BWI Trail. Flat and fast — ideal for sustained tempo riding. Aim for 15+ mph average. Bring water and a snack for the back half.'},
+  {name:'Loch Raven kayaking + hike',cal:'~730–860 cal',detail:'90 min kayaking on Loch Raven Reservoir, followed by a 2-mile trail hike. Rent kayaks at Loch Raven Fishing Center. Low-impact but sustained full-body effort — great scenery.'},
+  {name:'Centennial Park outdoor HIIT',cal:'~900–1,000 cal',detail:'Pick-up basketball at Centennial Lake courts, or run your own circuit: 400m run laps → park bench push-ups → hill sprints → broad jumps. Max effort throughout — this is your week 4 peak.'},
+];
+
+const PROG=[
+  'Establish working weights at ~70% of 1RM. Prioritize form over load. Use full rest periods as written.',
+  'Same weights as week 1. Cut rest on accessory supersets by 10s. Focus on controlled eccentrics and mind-muscle connection.',
+  'Increase all compound lifts by 5–10%. Return to full rest periods. This is your real loading week — respect the added weight.',
+  'Hold week 3 weights. Cut rest on compounds by 15s. Add one extra round to every finisher. Peak week — give everything.',
+];
+
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const SCHED=['A','B','rest','C','D','outdoor','rest'];
+let aw=0,ad=null,ec=0;
+
+function render(){tabs();grid();detail()}
+function setWeek(i){aw=i;ad=null;render()}
+function setDay(i){if(SCHED[i]==='rest')return;ad=ad===i?null:i;grid();detail()}
+
+function tabs(){
+  document.getElementById('tabs').innerHTML=['Week 1','Week 2','Week 3','Week 4'].map((w,i)=>
+    `<button class="tab ${i===aw?'on':''}" onclick="setWeek(${i})">${w}</button>`).join('');
+}
+
+function grid(){
+  document.getElementById('grid').innerHTML=DAYS.map((d,i)=>{
+    const k=SCHED[i];
+    if(k==='rest') return `<div class="cell rc"><div class="day-name">${d}</div><div class="day-title" style="color:#bbb;font-size:10px">Rest</div></div>`;
+    const info=k==='outdoor'?OUT[aw]:WD[k];
+    const cls=k==='outdoor'?'out':WD[k].type;
+    const sel=ad===i?'sel':'';
+    return `<div class="cell ${cls} ${sel}" onclick="setDay(${i})">
+      <div class="day-name">${d}</div>
+      <div class="day-title">${info.name}</div>
+      <div class="day-cal">${info.cal}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleEx(id){
+  const desc=document.getElementById('d'+id);
+  const chev=document.getElementById('c'+id);
+  if(!desc)return;
+  const open=desc.classList.toggle('open');
+  if(chev)chev.classList.toggle('open',open);
+}
+
+function detail(){
+  const el=document.getElementById('detail');
+  if(ad===null){el.innerHTML='<p class="empty-hint">Tap a workout day to see the full session</p>';return}
+  const k=SCHED[ad];
+  const prog=`<div class="prog-section"><div class="prog-label">Week ${aw+1} focus</div><div class="prog-text">${PROG[aw]}</div></div>`;
+
+  if(k==='outdoor'){
+    const o=OUT[aw];
+    el.innerHTML=`<div class="detail-card">
+      <div class="detail-header"><div class="detail-title">${o.name}</div><div class="detail-cal">${o.cal}</div></div>
+      <div class="section-label">About this session</div>
+      <p style="font-size:13px;color:#444;line-height:1.7;margin-bottom:.5rem">${o.detail}</p>
+      ${prog}</div>`;
+    return;
+  }
+
+  const w=WD[k];
+  ec++;
+  const base=ec*100;
+  const exHTML=w.ex.map((e,i)=>{
+    const id=base+i;
+    const d=DESC[e.n]||'';
+    const ss=e.ss?`<span class="ss-badge">${e.ss}</span>`:'';
+    const chev=d?`<span class="chevron" id="c${id}">▼</span>`:'';
+    const desc=d?`<div class="ex-desc" id="d${id}">${d}</div>`:'';
+    const click=d?`onclick="toggleEx(${id})"`:''
+    return `<div class="ex-row">
+      <div class="ex-top" ${click} style="${d?'':'cursor:default'}">
+        <div class="ex-left">${ss}<span class="ex-name">${e.n}</span></div>
+        <div class="ex-right"><span class="ex-spec">${e.s}</span>${chev}</div>
+      </div>${desc}</div>`;
+  }).join('');
+
+  el.innerHTML=`<div class="detail-card">
+    <div class="detail-header"><div class="detail-title">${w.name}</div><div class="detail-cal">${w.cal}</div></div>
+    <div class="section-label">Warm-up</div>
+    <div class="warmup-text">${w.warmup}</div>
+    <div class="section-label">Main work &nbsp;<span style="font-weight:400;text-transform:none;letter-spacing:0;color:#ccc;font-size:10px">SS = superset · tap any exercise for how-to</span></div>
+    <div style="margin-bottom:.75rem">${exHTML}</div>
+    <div class="finisher"><div class="fin-title">${w.fh}</div><div class="fin-body">${w.fb}</div></div>
+    ${prog}</div>`;
+}
+
+render();
+</script>
+</body>
+</html>
